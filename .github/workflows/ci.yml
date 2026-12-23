@@ -11,14 +11,14 @@ permissions:
 jobs:
   test:
     name: Build and test
-    runs-on: macos-26
+    # TeXset is built with Xcode 27, which the macos-26 runners don't have.
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v5
 
-      - name: Select the newest Xcode
+      - name: Select Xcode 27.3
         run: |
-          XCODE=$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)
-          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
+          sudo xcode-select -s /Applications/Xcode_27.3.app
           xcodebuild -version
 
       # The runner has no TeX, so the suites that typeset are skipped here. Run them locally.
