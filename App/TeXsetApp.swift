@@ -65,6 +65,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
     }
 
+    func applicationDidBecomeActive(_ notification: Notification) {
+        #if DEBUG
+        // Test launches ask for a check themselves.
+        if ProcessInfo.processInfo.arguments.contains(where: { $0.hasPrefix("-Debug") }) { return }
+        #endif
+        MainActor.assumeIsolated { Updater.shared.checkIfDue() }
+    }
+
     func application(_ application: NSApplication, open urls: [URL]) {
         #if DEBUG
         // Test launch arguments are not files to open.
@@ -97,6 +105,9 @@ struct AppCommands: Commands {
     @Environment(\.openWindow) private var openWindow
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            Button("Check for Updates…") { Task { await Updater.shared.check(userInitiated: true) } }
+        }
         CommandGroup(after: .newItem) {
             Button("New from Clipboard") { newFromClipboard() }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
@@ -253,6 +264,12 @@ enum DebugHooks {
     static func install() {
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("-DebugClearSpotlight") { Spotlight.removeAll() }
+        if arguments.contains("-DebugUpdateCheck") {
+            Task {
+                try? await Task.sleep(for: .seconds(2))
+                await Updater.shared.check(userInitiated: true)
+            }
+        }
         if let index = arguments.firstIndex(of: "-DebugBody"), index + 1 < arguments.count {
             let body = arguments[index + 1]
             Task {

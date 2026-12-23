@@ -1,0 +1,49 @@
+name: Release
+
+# Pushing a tag such as v0.1.0 builds TeXset and publishes it as a GitHub release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Select Xcode 27.3
+        run: sudo xcode-select -s /Applications/Xcode_27.3.app
+
+      - name: Test the core package
+        run: swift test
+
+      - name: Build the app
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild -project TeXset.xcodeproj -scheme TeXset -configuration Release \
+            -derivedDataPath build build
+
+      - name: Package it
+        run: |
+          APP=build/Build/Products/Release/TeXset.app
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Contents/Info.plist")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The app is version $VERSION but the tag is $GITHUB_REF_NAME."
+            exit 1
+          fi
+          codesign --verify --deep --strict "$APP"
+          ditto -c -k --keepParent "$APP" TeXset.zip
+          shasum -a 256 TeXset.zip | tee TeXset.zip.sha256
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" TeXset.zip TeXset.zip.sha256 \
+            --verify-tag --title "TeXset ${GITHUB_REF_NAME#v}" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md"

@@ -41,7 +41,8 @@ How TeXset compares with [LaTeXiT](https://www.chachatelier.fr/latexit/), featur
 | App extension (Action extension) and its XPC helpers | ➖ replaced by Services, Quick Typeset and Shortcuts |
 | Service key equivalents edited in LaTeXiT's settings | ➖ set in System Settings ▸ Keyboard ▸ Shortcuts ▸ Services (defaults ⇧⌘D, ⇧⌘I, ⇧⌘E) |
 | Compact database | ➖ not needed: no Core Data store |
-| Sparkle updates, donation and easter‑egg panels, `.latexitplugin` plug‑ins | ✖ dropped |
+| Sparkle updates | ➖ TeXset ▸ Check for Updates, and a daily check, open the download page of a newer version |
+| Donation and easter‑egg panels, `.latexitplugin` plug‑ins | ✖ dropped |
 | Localisations (de, es, fr, it, ja) | ✖ English only for now |
 
 ## What changed

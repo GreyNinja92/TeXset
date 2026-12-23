@@ -80,6 +80,7 @@ final class Preferences {
     var indexInSpotlight: Bool { didSet { defaults.set(indexInSpotlight, forKey: "IndexInSpotlight") } }
     var precompilePreambles: Bool { didSet { defaults.set(precompilePreambles, forKey: "PrecompilePreambles"); applyFormatCache() } }
     var showMenuBarExtra: Bool { didSet { defaults.set(showMenuBarExtra, forKey: "ShowMenuBarExtra") } }
+    var checksForUpdates: Bool { didSet { defaults.set(checksForUpdates, forKey: "ChecksForUpdates") } }
     /// The bar under the editor: compact (mode as a menu, icon buttons) or wide (segmented mode, titled buttons).
     var compactControlBar: Bool { didSet { defaults.set(compactControlBar, forKey: "CompactControlBar") } }
     /// LaTeXiT's "smart history": equations join the history only when used (copied, dragged, exported, added to the library).
@@ -115,7 +116,7 @@ final class Preferences {
             "ExportUsesTemporaryFile": false, "EditorFontName": "SF Mono", "EditorFontSize": 13.0, "SyntaxColoring": true,
             "SpellChecking": false, "TabInsertsSpaces": true, "TabSpaces": 2, "AutocompleteOnBackslash": false,
             "ShowLineNumbers": true, "EncapsulationsEnabled": true, "LibraryRowStyle": 0, "HistoryDeleteOld": false,
-            "HistoryDays": 30, "SmartHistory": true, "IndexInSpotlight": true, "PrecompilePreambles": true, "ShowMenuBarExtra": true, "CompactControlBar": true, "HistoryOnlyWhenUsed": false, "HistoryPaused": false,
+            "HistoryDays": 30, "SmartHistory": true, "IndexInSpotlight": true, "PrecompilePreambles": true, "ShowMenuBarExtra": true, "CompactControlBar": true, "ChecksForUpdates": true, "HistoryOnlyWhenUsed": false, "HistoryPaused": false,
             "CustomEditorColors": false, "SyncNewDocuments": false, "SyncPreamble": true, "SyncEnvironment": true, "SyncBody": true, "ServiceRespectsColor": true,
             "ServiceRespectsBaseline": true, "ServiceRespectsPointSize": true, "ServicePointSizeFactor": 1.0,
             "ServiceUsesHistory": false,
@@ -169,6 +170,7 @@ final class Preferences {
         indexInSpotlight = d.bool(forKey: "IndexInSpotlight")
         precompilePreambles = d.bool(forKey: "PrecompilePreambles")
         showMenuBarExtra = d.bool(forKey: "ShowMenuBarExtra")
+        checksForUpdates = d.bool(forKey: "ChecksForUpdates")
         compactControlBar = d.bool(forKey: "CompactControlBar")
         historyOnlyWhenUsed = d.bool(forKey: "HistoryOnlyWhenUsed")
         historyPaused = d.bool(forKey: "HistoryPaused")

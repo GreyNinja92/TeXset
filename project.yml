@@ -24,6 +24,14 @@ targets:
         buildPhase: resources
       - path: App/Resources/LaTeXMathML.pl
         buildPhase: resources
+      # Licence texts have to come with the built app too.
+      - path: LICENSE
+        buildPhase: resources
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+      - path: LICENSES
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: TeXsetCore
         product: TeXsetCore

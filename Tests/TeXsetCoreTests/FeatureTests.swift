@@ -339,3 +339,27 @@ struct FileNameTests {
         #expect(LibraryDocument.cover([a.id], in: [folder, b]).map(\.id) == [a.id])
     }
 }
+
+@Suite("Updates")
+struct UpdateTests {
+    func release(_ tag: String, page: String = "https://github.com/GreyNinja92/TeXset/releases/tag/x") -> ReleaseInfo? {
+        ReleaseInfo(json: Data(#"{"tag_name": "\#(tag)", "html_url": "\#(page)", "draft": false}"#.utf8), repository: "GreyNinja92/TeXset")
+    }
+
+    @Test func versionsCompareByNumber() throws {
+        let release = try #require(release("v0.10.0"))
+        #expect(release.version == "0.10.0")
+        #expect(release.isNewer(than: "0.9.3"))
+        #expect(release.isNewer(than: "0.9"))
+        #expect(!release.isNewer(than: "0.10"))
+        #expect(!release.isNewer(than: "0.10.0"))
+        #expect(!release.isNewer(than: "1.0"))
+    }
+
+    @Test func otherAnswersAreRefused() {
+        #expect(release("nightly") == nil)
+        #expect(release("v1.0", page: "https://example.com/releases/tag/v1.0") == nil)
+        #expect(release("v1.0", page: "https://github.com/GreyNinja92/TeXset-other/releases/tag/v1.0") == nil)
+        #expect(ReleaseInfo(json: Data(#"{"message": "Not Found"}"#.utf8), repository: "GreyNinja92/TeXset") == nil)
+    }
+}

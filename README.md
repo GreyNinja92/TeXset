@@ -17,8 +17,7 @@ open it again later and edit it, in TeXset or in LaTeXiT.
   <img src="docs/screenshot.png" width="852" alt="TeXset: the equation history on the left, the typeset equation at the top, and its LaTeX in the editor below">
 </p>
 
-> **Status:** early (0.1). There's no download yet, so you build it yourself.
-> Bug reports are welcome.
+> **Status:** early (0.1). Bug reports are welcome.
 
 ## Highlights
 
@@ -50,9 +49,21 @@ the translations: TeXset is in English only.
 
 ## Requirements
 
-- macOS 27 or later
+- macOS 27 or later, on a Mac with Apple silicon
 - A TeX distribution, such as [MacTeX](https://tug.org/mactex/). EPS and outlined-font PDF
   also need Ghostscript, which MacTeX includes.
+
+## Installing
+
+1. Download `TeXset.zip` from the [latest release](https://github.com/GreyNinja92/TeXset/releases/latest),
+   open it, and move TeXset to your Applications folder.
+2. Open TeXset. macOS blocks it the first time, because it isn't notarized by Apple.
+3. Go to System Settings ▸ Privacy & Security, scroll down, and click **Open Anyway**.
+
+You only need to do this once per download. If you'd rather not, build it yourself.
+
+TeXset asks GitHub once a day whether there's a newer version, and offers to open its download
+page. It sends nothing about you, and you can turn it off in Settings ▸ General.
 
 ## Building
 

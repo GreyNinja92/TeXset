@@ -47,6 +47,10 @@ struct GeneralSettings: View {
                 Toggle("Compact controls under the editor", isOn: $preferences.compactControlBar)
                     .help("Off: the mode as a segmented control and titled Live and Typeset buttons, when the window is wide enough")
             }
+            Section("Updates") {
+                Toggle("Check for updates once a day", isOn: $preferences.checksForUpdates)
+                    .help("Asks GitHub for the latest version number; nothing is installed by itself")
+            }
             Section("LaTeXiT") {
                 LabeledContent("Import") {
                     Button("Import History, Library and Settings…") { importMessage = AppModel.shared.importFromLaTeXiT() }
