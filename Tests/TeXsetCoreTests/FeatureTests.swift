@@ -205,9 +205,10 @@ struct LibraryTests {
         #expect(history.entries.filter { $0.equation.source == "old" }.count == 1)
     }
 
-    @Test func importsLaTeXiTHistory() throws {
+    /// Reads this Mac's own LaTeXiT history, so it only runs where LaTeXiT has been used.
+    @Test(.enabled(if: FileManager.default.fileExists(atPath: LaTeXiTImporter.defaultHistoryURL.path)))
+    func importsLaTeXiTHistory() throws {
         let url = LaTeXiTImporter.defaultHistoryURL
-        try #require(FileManager.default.fileExists(atPath: url.path))
         let store = try LaTeXiTImporter.read(url)
         #expect(!store.history.isEmpty)
         let first = try #require(store.history.first)
