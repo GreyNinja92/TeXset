@@ -1,0 +1,194 @@
+name: TeXset
+options:
+  bundleIdPrefix: dev.texset
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+packages:
+  TeXsetCore:
+    path: .
+targets:
+  TeXset:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+        excludes:
+          - "Info.plist"
+          - "TeXset.entitlements"
+          - "Resources/**"
+      - path: App/Resources/Palettes
+        type: folder
+        buildPhase: resources
+      - path: App/Resources/latex-keywords.plist
+        buildPhase: resources
+      - path: App/Resources/LaTeXMathML.pl
+        buildPhase: resources
+    dependencies:
+      - package: TeXsetCore
+        product: TeXsetCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: TeXset
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "CeCILL v2 licence. Inspired by LaTeXiT by Pierre Chatelier."
+        NSServices:
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Maths Display"}
+            NSKeyEquivalent: {default: "D"}
+            NSMessage: typesetDisplay
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSReturnTypes: [com.apple.flat-rtfd, com.adobe.pdf]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Maths Display to Clipboard"}
+            NSMessage: typesetDisplayToClipboard
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Maths Inline"}
+            NSKeyEquivalent: {default: "I"}
+            NSMessage: typesetInline
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSReturnTypes: [com.apple.flat-rtfd, com.adobe.pdf]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Maths Inline to Clipboard"}
+            NSMessage: typesetInlineToClipboard
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Text"}
+            NSMessage: typesetText
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSReturnTypes: [com.apple.flat-rtfd, com.adobe.pdf]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Text to Clipboard"}
+            NSMessage: typesetTextToClipboard
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Maths Align"}
+            NSMessage: typesetAlign
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSReturnTypes: [com.apple.flat-rtfd, com.adobe.pdf]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset LaTeX Maths Align to Clipboard"}
+            NSMessage: typesetAlignToClipboard
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset Equations in Text"}
+            NSKeyEquivalent: {default: "E"}
+            NSMessage: typesetEquationsInText
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSReturnTypes: [com.apple.flat-rtfd, com.adobe.pdf]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Typeset Equations in Text to Clipboard"}
+            NSMessage: typesetEquationsInTextToClipboard
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, public.utf8-plain-text]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+          - NSMenuItem: {default: "TeXset/Turn Equations Back into LaTeX"}
+            NSMessage: untypesetEquations
+            NSPortName: TeXset
+            NSSendTypes: [com.apple.flat-rtfd, public.rtf, com.adobe.pdf]
+            NSReturnTypes: [public.rtf, public.utf8-plain-text]
+            NSRequiredContext: {}
+            NSTimeout: "60000"
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Equation PDF
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [com.adobe.pdf]
+          - CFBundleTypeName: LaTeX Document
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [org.tug.tex]
+          - CFBundleTypeName: Equation Image
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.png, public.tiff, public.jpeg, public.svg-image]
+          - CFBundleTypeName: LaTeX Palette
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Default
+            LSTypeIsPackage: true
+            LSItemContentTypes: [fr.chachatelier.pierre.latexpalette]
+          - CFBundleTypeName: Equation Library
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Owner
+            LSItemContentTypes: [dev.texset.library]
+          - CFBundleTypeName: LaTeXiT Library or History
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [fr.chachatelier.pierre.latexlib, fr.chachatelier.pierre.latexhist]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: dev.texset.equations
+            UTTypeDescription: TeXset Equations
+            UTTypeConformsTo: [public.data]
+          - UTTypeIdentifier: dev.texset.library-items
+            UTTypeDescription: TeXset Library Items
+            UTTypeConformsTo: [public.data]
+          - UTTypeIdentifier: dev.texset.library
+            UTTypeDescription: TeXset Library
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [eqlib]
+          - UTTypeIdentifier: dev.texset.history
+            UTTypeDescription: TeXset History
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [eqhist]
+        UTImportedTypeDeclarations:
+          - UTTypeIdentifier: org.tug.tex
+            UTTypeDescription: LaTeX Document
+            UTTypeConformsTo: [public.plain-text]
+            UTTypeTagSpecification:
+              public.filename-extension: [tex, latex, ltx]
+              public.mime-type: [application/x-tex, text/x-tex]
+          - UTTypeIdentifier: fr.chachatelier.pierre.latexpalette
+            UTTypeDescription: LaTeX Palette
+            UTTypeConformsTo: [com.apple.package]
+            UTTypeTagSpecification:
+              public.filename-extension: [latexpalette]
+          - UTTypeIdentifier: fr.chachatelier.pierre.latexlib
+            UTTypeDescription: LaTeXiT Library
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [latexlib]
+          - UTTypeIdentifier: fr.chachatelier.pierre.latexhist
+            UTTypeDescription: LaTeXiT History
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [latexhist]
+    entitlements:
+      path: App/TeXset.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.texset.TeXset
+        PRODUCT_NAME: TeXset
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
