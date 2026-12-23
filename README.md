@@ -101,13 +101,6 @@ Keyboard Shortcuts ▸ Services.
 swift test
 ```
 
-## Known issues
-
-- MathML export handles simple LaTeX only, and not `align`. LaTeXiT has the same limit, as
-  both use LaTeXMathML.
-- In a short library list, equations dropped far below the last item aren't added. Drop them
-  just under it, or on a folder.
-
 ## Licence
 
 TeXset is distributed under the [CeCILL v2 licence](LICENSE), which is compatible with the
