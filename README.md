@@ -14,7 +14,7 @@ Keynote, Pages, Word or the Finder. The equation keeps its LaTeX inside, so you 
 open it again later and edit it, in TeXset or in LaTeXiT.
 
 <p align="center">
-  <img src="docs/screenshot.jpg" width="852" alt="TeXset: the equation history on the left, the typeset equation at the top, and its LaTeX in the editor below">
+  <img src="docs/screenshot.png" width="852" alt="TeXset: the equation history on the left, the typeset equation at the top, and its LaTeX in the editor below">
 </p>
 
 > **Status:** early (0.1). There's no download yet, so you build it yourself.
