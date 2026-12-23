@@ -50,7 +50,7 @@ the translations: TeXset is in English only.
 
 ## Requirements
 
-- macOS 26 or later
+- macOS 27 or later
 - A TeX distribution, such as [MacTeX](https://tug.org/mactex/). EPS and outlined-font PDF
   also need Ghostscript, which MacTeX includes.
 

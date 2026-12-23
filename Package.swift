@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "TeXsetCore",
-    platforms: [.macOS(.v26)],
+    platforms: [.macOS("27.0")],
     products: [
         .library(name: "TeXsetCore", targets: ["TeXsetCore"]),
     ],
