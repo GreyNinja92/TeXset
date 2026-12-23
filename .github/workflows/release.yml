@@ -25,8 +25,9 @@ jobs:
         run: |
           brew install xcodegen
           xcodegen generate
+          # Without the setting, Xcode adds get-task-allow, which lets debuggers attach to the app.
           xcodebuild -project TeXset.xcodeproj -scheme TeXset -configuration Release \
-            -derivedDataPath build build
+            -derivedDataPath build CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO build
 
       - name: Package it
         run: |
@@ -37,6 +38,10 @@ jobs:
             exit 1
           fi
           codesign --verify --deep --strict "$APP"
+          if codesign -d --entitlements - "$APP" 2>/dev/null | grep -q get-task-allow; then
+            echo "::error::The app is signed with get-task-allow, which a release must not have."
+            exit 1
+          fi
           ditto -c -k --keepParent "$APP" TeXset.zip
           shasum -a 256 TeXset.zip | tee TeXset.zip.sha256
 
