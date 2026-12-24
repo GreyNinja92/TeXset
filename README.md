@@ -9,6 +9,10 @@
   <a href="https://www.chachatelier.fr/latexit/">LaTeXiT</a>.
 </p>
 
+<p align="center">
+  Part of <a href="https://texsuite.amplify.app">TeXsuite</a>, which sets up LaTeX on your Mac together with TeXfolio and BibStudio.
+</p>
+
 Type LaTeX, see it typeset as you go, and drag the tightly cropped equation into
 Keynote, Pages, Word or the Finder. The equation keeps its LaTeX inside, so you can
 open it again later and edit it, in TeXset or in LaTeXiT.
