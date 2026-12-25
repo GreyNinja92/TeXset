@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 /// What a new editor window starts from.
@@ -119,7 +119,7 @@ final class EditorModel: Identifiable {
         } else if let metadata = MetadataCodec.read(data, type: type) {
             load(metadata, pdf: nil)
         } else {
-            message = "“\(url.lastPathComponent)” has no equation made by LaTeXiT or TeXset."
+            message = "“\(url.lastPathComponent)” has no equation made by LaTeXiT or TeXsurd."
         }
     }
 

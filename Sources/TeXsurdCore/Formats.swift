@@ -18,7 +18,7 @@ public actor FormatCache {
 
     public init(folder: URL? = nil) {
         self.folder = folder ?? FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("TeXset/Formats", isDirectory: true)
+            .appendingPathComponent("TeXsurd/Formats", isDirectory: true)
         try? FileManager.default.createDirectory(at: self.folder, withIntermediateDirectories: true)
     }
 

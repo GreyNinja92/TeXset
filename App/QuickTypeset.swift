@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 
 /// The menu bar's Quick Typeset: type LaTeX anywhere, see it typeset live, then copy or drag it.
 struct QuickTypesetView: View {

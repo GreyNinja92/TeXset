@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="App/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" height="128" alt="TeXset icon">
+  <img src="App/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" height="128" alt="TeXsurd icon">
 </p>
 
-<h1 align="center">TeXset</h1>
+<h1 align="center">TeXsurd</h1>
 
 <p align="center">
   LaTeX equations for any Mac app. A native, modern successor to
@@ -10,18 +10,18 @@
 </p>
 
 <p align="center">
-  Part of <a href="https://texsuite.amplify.app">TeXsuite</a>, which sets up LaTeX on your Mac together with TeXfolio and BibStudio.
+  Part of <a href="https://texsuite.amplify.app">TeXquoin</a>, which sets up LaTeX on your Mac together with TeXgalley and TeXibid.
 </p>
 
 Type LaTeX, see it typeset as you go, and drag the tightly cropped equation into
 Keynote, Pages, Word or the Finder. The equation keeps its LaTeX inside, so you can
-open it again later and edit it, in TeXset or in LaTeXiT.
+open it again later and edit it, in TeXsurd or in LaTeXiT.
 
 <p align="center">
-  <img src="docs/screenshot.png" width="852" alt="TeXset: the equation history on the left, the typeset equation at the top, and its LaTeX in the editor below">
+  <img src="docs/screenshot.png" width="852" alt="TeXsurd: the equation history on the left, the typeset equation at the top, and its LaTeX in the editor below">
 </p>
 
-> **Status:** early (0.1). Bug reports are welcome.
+> **Status:** early (0.2). Bug reports are welcome.
 
 ## Highlights
 
@@ -44,11 +44,11 @@ open it again later and edit it, in TeXset or in LaTeXiT.
 
 ## Coming from LaTeXiT
 
-On first launch TeXset offers to import LaTeXiT's history, library and settings. It only
+On first launch TeXsurd offers to import LaTeXiT's history, library and settings. It only
 reads LaTeXiT's files and never changes them. Equations made with either app open in the other.
 
 Nearly all of LaTeXiT's features are here. The main ones left out are LinkBack, plug-ins and
-the translations: TeXset is in English only.
+the translations: TeXsurd is in English only.
 [docs/LaTeXiT-parity.md](docs/LaTeXiT-parity.md) goes through them one by one.
 
 ## Requirements
@@ -59,14 +59,14 @@ the translations: TeXset is in English only.
 
 ## Installing
 
-1. Download `TeXset.zip` from the [latest release](https://github.com/GreyNinja92/TeXset/releases/latest),
-   open it, and move TeXset to your Applications folder.
-2. Open TeXset. macOS blocks it the first time, because it isn't notarized by Apple.
+1. Download `TeXsurd.zip` from the [latest release](https://github.com/GreyNinja92/TeXsurd/releases/latest),
+   open it, and move TeXsurd to your Applications folder.
+2. Open TeXsurd. macOS blocks it the first time, because it isn't notarized by Apple.
 3. Go to System Settings ▸ Privacy & Security, scroll down, and click **Open Anyway**.
 
 You only need to do this once per download. If you'd rather not, build it yourself.
 
-TeXset asks GitHub once a day whether there's a newer version, and offers to open its download
+TeXsurd asks GitHub once a day whether there's a newer version, and offers to open its download
 page. It sends nothing about you, and you can turn it off in Settings ▸ General.
 
 ## Building
@@ -76,8 +76,8 @@ You need Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
 ```bash
 brew install xcodegen
 xcodegen generate
-xcodebuild -project TeXset.xcodeproj -scheme TeXset -configuration Release -derivedDataPath build build
-open build/Build/Products/Release/TeXset.app
+xcodebuild -project TeXsurd.xcodeproj -scheme TeXsurd -configuration Release -derivedDataPath build build
+open build/Build/Products/Release/TeXsurd.app
 ```
 
 The Xcode project, `Info.plist` and entitlements are generated from `project.yml` and
@@ -106,7 +106,7 @@ Keyboard Shortcuts ▸ Services.
 
 ## Development
 
-- **`Sources/TeXsetCore`** is a Swift package with everything that doesn't need a window:
+- **`Sources/TeXsurdCore`** is a Swift package with everything that doesn't need a window:
   typesetting, cropping, export, metadata, the library and the LaTeXiT importer.
 - **`App`** is the SwiftUI app.
 - **`Tests`** covers the core. The tests that typeset need TeX, and are skipped without it.
@@ -118,8 +118,8 @@ swift test
 
 ## Licence
 
-TeXset is distributed under the [CeCILL v2 licence](LICENSE), which is compatible with the
+TeXsurd is distributed under the [CeCILL v2 licence](LICENSE), which is compatible with the
 GPL, because it includes LaTeXiT's palettes and keyword list.
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) lists the files that come from other projects.
 
-LaTeXiT is by Pierre Chatelier. TeXset is not affiliated with it.
+LaTeXiT is by Pierre Chatelier. TeXsurd is not affiliated with it.

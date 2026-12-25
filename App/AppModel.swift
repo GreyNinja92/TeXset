@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 import CoreSpotlight
 import UniformTypeIdentifiers
 
@@ -24,10 +24,10 @@ final class AppModel {
 
     nonisolated static var supportFolder: URL {
         var folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("TeXset", isDirectory: true)
+            .appendingPathComponent("TeXsurd", isDirectory: true)
         #if DEBUG
         // Test runs keep their history and library apart from yours.
-        if let override = ProcessInfo.processInfo.environment["TEXSET_SUPPORT"] { folder = URL(fileURLWithPath: override) }
+        if let override = ProcessInfo.processInfo.environment["TEXSURD_SUPPORT"] { folder = URL(fileURLWithPath: override) }
         #endif
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
@@ -227,7 +227,7 @@ final class AppModel {
 /// Library and history equations in Spotlight, so a search for their LaTeX finds them.
 /// (LaTeXiT shipped a Spotlight importer plug-in; Core Spotlight replaces it.)
 enum Spotlight {
-    static let domainPrefix = "dev.texset."
+    static let domainPrefix = "dev.texsurd."
 
     @MainActor
     static func index(_ equations: [Equation], domain: String) {
@@ -260,29 +260,35 @@ enum Spotlight {
     }
 }
 
-/// TeXset was called EquationStudio at first: move its history, library and settings over once.
+/// TeXsurd was called TeXset until 0.2, and EquationStudio before that: brings their history,
+/// library and settings over, once.
 enum LegacyMigration {
-    static let oldDomain = "dev.equationstudio.EquationStudio"
     nonisolated(unsafe) private static var done = false
 
     static func run() {
         guard !done else { return }
         done = true
-        let defaults = UserDefaults.standard
-        guard !defaults.bool(forKey: "MigratedFromEquationStudio") else { return }
-        defaults.set(true, forKey: "MigratedFromEquationStudio")
+        // The newer name first: what it already brought over from the older one comes along.
+        bringOver("TeXset", domain: "dev.texset.TeXset")
+        bringOver("EquationStudio", domain: "dev.equationstudio.EquationStudio")
+    }
+
+    private static func bringOver(_ name: String, domain: String) {
+        let defaults = UserDefaults.standard, key = "MigratedFrom" + name
+        guard !defaults.bool(forKey: key) else { return }
 
         // Settings.
-        if let old = UserDefaults.standard.persistentDomain(forName: oldDomain) {
+        if let old = defaults.persistentDomain(forName: domain) {
             for (key, value) in old where defaults.object(forKey: key) == nil && !key.hasPrefix("NSWindow") && !key.hasPrefix("NSSplitView") {
                 defaults.set(value, forKey: key)
             }
         }
+        defaults.set(true, forKey: key)
 
         // History and library.
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        let oldFolder = support.appendingPathComponent("EquationStudio", isDirectory: true)
-        let newFolder = support.appendingPathComponent("TeXset", isDirectory: true)
+        let oldFolder = support.appendingPathComponent(name, isDirectory: true)
+        let newFolder = support.appendingPathComponent("TeXsurd", isDirectory: true)
         let manager = FileManager.default
         if manager.fileExists(atPath: oldFolder.path) {
             try? manager.createDirectory(at: newFolder, withIntermediateDirectories: true)
@@ -294,7 +300,7 @@ enum LegacyMigration {
             }
         }
         // A library saved in the old folder now lives in the new one.
-        if let url = defaults.url(forKey: "LibraryURL"), url.path.hasPrefix(oldFolder.path) {
+        if let url = defaults.url(forKey: "LibraryURL"), url.path.hasPrefix(oldFolder.path + "/") {
             defaults.set(URL(fileURLWithPath: newFolder.path + url.path.dropFirst(oldFolder.path.count)), forKey: "LibraryURL")
         }
     }

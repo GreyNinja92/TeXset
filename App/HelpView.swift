@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A short guide to TeXset (LaTeXiT's help book, condensed).
+/// A short guide to TeXsurd (LaTeXiT's help book, condensed).
 struct HelpView: View {
     struct Topic: Identifiable {
         let id = UUID()
@@ -18,7 +18,7 @@ struct HelpView: View {
         Topic(title: "Using the result", symbol: "hand.draw", text: """
         Drag the equation from the preview into any app, or into the Finder to make a file. The chip under the preview chooses the format (PDF, PNG, SVG, MathML, LaTeX text…), which **Copy** and **⇧⌘T** (Typeset and Copy) also use.
         **⌘S** exports to a file with options for the format; **⌥⌘S** writes the same file again, and **⌥⌘T** typesets and writes it again.
-        Every export keeps its LaTeX inside, so you can drop it back on the preview — or paste it with **⌥⌘V** — to edit it again, in TeXset or LaTeXiT.
+        Every export keeps its LaTeX inside, so you can drop it back on the preview — or paste it with **⌥⌘V** — to edit it again, in TeXsurd or LaTeXiT.
         """),
         Topic(title: "History and library", symbol: "books.vertical", text: """
         Every equation you typeset is kept in the history (**⌥⌘H**); pause it from the View menu, or in Settings keep only equations you actually use. The library (**⌥⌘B**) holds equations in folders, with comments.
@@ -26,7 +26,7 @@ struct HelpView: View {
         Import a `.tex` document into the library to pick out all its equations.
         """),
         Topic(title: "In other apps", symbol: "wand.and.stars", text: """
-        Select LaTeX in any app and choose **Services ▸ TeXset**: typeset it in place (as display, inline, text or align), or onto the clipboard. **Typeset Equations in Text** typesets every `$…$`, `\\[…\\]` and align in a rich text selection, on the text baseline and at the text's size and colour; **Turn Equations Back into LaTeX** reverses it.
+        Select LaTeX in any app and choose **Services ▸ TeXsurd**: typeset it in place (as display, inline, text or align), or onto the clipboard. **Typeset Equations in Text** typesets every `$…$`, `\\[…\\]` and align in a rich text selection, on the text baseline and at the text's size and colour; **Turn Equations Back into LaTeX** reverses it.
         **Quick Typeset** in the menu bar typesets without opening a window. Shortcuts has **Typeset LaTeX** and **Get LaTeX from Equation** actions.
         """),
         Topic(title: "Palettes", symbol: "square.grid.3x3", text: """
@@ -38,7 +38,7 @@ struct HelpView: View {
         **Advanced**: keep a `.tex` file in sync with a window (also for every new window), and scripts run when it is read or written.
         """),
         Topic(title: "Coming from LaTeXiT", symbol: "arrow.triangle.2.circlepath", text: """
-        On first launch TeXset offers to import LaTeXiT's history, library and settings; Settings ▸ General can do it again. LaTeXiT's own files are never changed.
+        On first launch TeXsurd offers to import LaTeXiT's history, library and settings; Settings ▸ General can do it again. LaTeXiT's own files are never changed.
         """),
     ]
 
@@ -48,7 +48,7 @@ struct HelpView: View {
                 HStack(spacing: 14) {
                     Image(nsImage: NSApp.applicationIconImage).resizable().frame(width: 56, height: 56)
                     VStack(alignment: .leading) {
-                        Text("TeXset").font(.largeTitle.weight(.semibold))
+                        Text("TeXsurd").font(.largeTitle.weight(.semibold))
                         Text("LaTeX equations for any app").foregroundStyle(.secondary)
                     }
                 }

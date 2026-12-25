@@ -11,7 +11,7 @@ permissions:
 jobs:
   test:
     name: Build and test
-    # TeXset is built with Xcode 27, which the macos-26 runners don't have.
+    # TeXsurd is built with Xcode 27, which the macos-26 runners don't have.
     runs-on: xcode-27
     steps:
       - uses: actions/checkout@v5
@@ -32,5 +32,5 @@ jobs:
 
       - name: Build the app
         run: |
-          xcodebuild -project TeXset.xcodeproj -scheme TeXset -configuration Debug \
+          xcodebuild -project TeXsurd.xcodeproj -scheme TeXsurd -configuration Debug \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

@@ -1,5 +1,5 @@
 import AppKit
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 /// The Services menu, as in LaTeXiT: typeset the selection in a mode (replacing it, or putting the
@@ -204,7 +204,7 @@ final class ServiceProvider: NSObject {
             output.replaceCharacters(in: range, with: delimiters.left + metadata.source + delimiters.right)
             replaced += 1
         }
-        guard replaced > 0 else { error.pointee = "The selection has no equations made by LaTeXiT or TeXset."; return }
+        guard replaced > 0 else { error.pointee = "The selection has no equations made by LaTeXiT or TeXsurd."; return }
         pasteboard.clearContents()
         let range = NSRange(location: 0, length: output.length)
         if let rtf = output.rtf(from: range, documentAttributes: [:]) { pasteboard.setData(rtf, forType: .rtf) }

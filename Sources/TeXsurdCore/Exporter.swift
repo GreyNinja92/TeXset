@@ -60,13 +60,13 @@ public struct Exporter: Sendable {
         let scaled = PDFTools.rescaled(equation.pdfData, scale: options.scalePercent / 100, background: background)
         var metadata = EquationMetadata(equation)
         metadata.baseline = equation.baseline * options.scalePercent / 100
-        return MetadataCodec.annotate(scaled, with: metadata, creator: "TeXset")
+        return MetadataCodec.annotate(scaled, with: metadata, creator: "TeXsurd")
     }
 
     func environment() -> ToolEnvironment { configuration.environment() }
 
     func temporaryFolder() throws -> URL {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("TeXset-export-\(UUID().uuidString)")
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("TeXsurd-export-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         return folder
     }
@@ -97,10 +97,10 @@ public struct Exporter: Sendable {
         if options.outlinedFontsInvisibleGraphicsMetadata { invisible = MetadataCodec.invisiblePayload(metadata, version: "2.16.6") }
         let box = page.getBoxRect(.mediaBox)
         let rect = CGRect(x: box.minX, y: box.minY, width: original.width, height: original.height)
-        let cropped = PDFTools.crop(page, to: rect, scale: 1, creator: "TeXset") { context, box in
+        let cropped = PDFTools.crop(page, to: rect, scale: 1, creator: "TeXsurd") { context, box in
             MetadataCodec.drawInvisibleCurves(invisible, in: context, box: box)
         } ?? converted
-        return MetadataCodec.annotate(cropped, with: metadata, creator: "TeXset")
+        return MetadataCodec.annotate(cropped, with: metadata, creator: "TeXsurd")
     }
 
     func bitmap(_ pdf: Data, format: ExportFormat, equation: Equation, metadata: EquationMetadata) throws -> Data {

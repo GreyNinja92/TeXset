@@ -1,7 +1,7 @@
 import Testing
 import Foundation
 import CoreGraphics
-@testable import TeXsetCore
+@testable import TeXsurdCore
 
 let texAvailable = ToolEnvironment.current.find("pdflatex") != nil
 

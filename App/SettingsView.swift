@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 struct SettingsView: View {

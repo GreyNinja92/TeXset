@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 
 /// LaTeX symbol palettes; a click inserts the symbol (around the selection where it takes an argument).
 struct PalettesView: View {

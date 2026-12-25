@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 struct FocusedEditorKey: FocusedValueKey { typealias Value = EditorModel }
@@ -56,7 +56,7 @@ struct EquationWindowContent: View {
                         .inspectorColumnWidth(min: 220, ideal: 260, max: 380)
                 }
         }
-        .navigationTitle(model.title.isEmpty ? (model.fileURL?.lastPathComponent ?? "TeXset") : model.title)
+        .navigationTitle(model.title.isEmpty ? (model.fileURL?.lastPathComponent ?? "TeXsurd") : model.title)
         .navigationSubtitle(model.syncURL.map { "Synchronized with \($0.lastPathComponent)" } ?? "")
         .toolbar { toolbar }
         .focusedSceneValue(\.editor, model)
@@ -82,7 +82,7 @@ struct EquationWindowContent: View {
             }
             Button("Not Now", role: .cancel) { UserDefaults.standard.set(true, forKey: "OfferedLaTeXiTImport") }
         } message: {
-            Text("LaTeXiT’s history, library and settings were found on this Mac. Copy them into TeXset? LaTeXiT’s files are left unchanged.")
+            Text("LaTeXiT’s history, library and settings were found on this Mac. Copy them into TeXsurd? LaTeXiT’s files are left unchanged.")
         }
     }
 
@@ -825,11 +825,11 @@ struct LogView: View {
 }
 
 extension Notification.Name {
-    static let showLog = Notification.Name("TeXset.showLog")
-    static let togglePalettes = Notification.Name("TeXset.togglePalettes")
-    static let showSidebarTab = Notification.Name("TeXset.showSidebarTab")
-    static let togglePreamble = Notification.Name("TeXset.togglePreamble")
-    static let applyPreambleToOpenWindows = Notification.Name("TeXset.applyPreamble")
+    static let showLog = Notification.Name("TeXsurd.showLog")
+    static let togglePalettes = Notification.Name("TeXsurd.togglePalettes")
+    static let showSidebarTab = Notification.Name("TeXsurd.showSidebarTab")
+    static let togglePreamble = Notification.Name("TeXsurd.togglePreamble")
+    static let applyPreambleToOpenWindows = Notification.Name("TeXsurd.applyPreamble")
 }
 
 /// The save panel for exports, with a format menu and the text-file synchronisation option.

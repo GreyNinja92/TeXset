@@ -1,6 +1,6 @@
 import SwiftUI
 import CoreTransferable
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 /// One dragged row of the history or library. A drag of several rows carries one of these per row,

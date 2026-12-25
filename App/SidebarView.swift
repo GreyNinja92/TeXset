@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 enum SidebarTab: String, CaseIterable, Identifiable {
@@ -9,7 +9,7 @@ enum SidebarTab: String, CaseIterable, Identifiable {
 }
 
 extension UTType {
-    static let libraryItems = UTType(exportedAs: "dev.texset.library-items")
+    static let libraryItems = UTType(exportedAs: "dev.texsurd.library-items")
 }
 
 /// Rendered equations for lists, cached.
@@ -318,10 +318,10 @@ struct HistoryList: View {
         }
     }
 
-    /// TeXset's own history file, or LaTeXiT's property list (its "XML (Property list)" format).
+    /// TeXsurd's own history file, or LaTeXiT's property list (its "XML (Property list)" format).
     func saveAs(selectionOnly: Bool) {
         let panel = NSSavePanel()
-        let formats = SaveFormatState(options: [("TeXset History", "eqhist"), ("LaTeXiT Property List", "plist")])
+        let formats = SaveFormatState(options: [("TeXsurd History", "eqhist"), ("LaTeXiT Property List", "plist")])
         panel.accessoryView = formats.accessory(for: panel)
         formats.apply(to: panel)
         panel.nameFieldStringValue = selectionOnly ? "Selected Equations" : "History"
@@ -596,7 +596,7 @@ struct LibraryList: View {
         texImport = TeXImport(url: url, preamble: found.preamble, equations: found.equations)
     }
 
-    /// TeXset's library, or LaTeXiT's property list or library database.
+    /// TeXsurd's library, or LaTeXiT's property list or library database.
     func importFile(replace: Bool) {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = ["eqlib", "plist", "library", "latexlib"].compactMap { UTType(filenameExtension: $0) }
@@ -613,7 +613,7 @@ struct LibraryList: View {
         }
     }
 
-    /// LaTeX source (as LaTeXiT exports it), LaTeXiT's property list, or a TeXset library.
+    /// LaTeX source (as LaTeXiT exports it), LaTeXiT's property list, or a TeXsurd library.
     func exportLibrary(selectionOnly: Bool) {
         let items = selectionOnly ? LibraryDocument.cover(selection, in: app.library.items) : app.library.items
         let panel = NSSavePanel()
@@ -847,7 +847,7 @@ final class LibraryExportState {
             switch self {
             case .tex: "LaTeX Source"
             case .plist: "LaTeXiT Property List"
-            case .eqlib: "TeXset Library"
+            case .eqlib: "TeXsurd Library"
             }
         }
     }

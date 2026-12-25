@@ -1,6 +1,6 @@
 import SwiftUI
 import AppKit
-import TeXsetCore
+import TeXsurdCore
 
 /// A LaTeX editor: syntax colouring, line numbers, error lines, completion of `\commands`,
 /// text shortcuts, tab-as-spaces, and drops of equations.

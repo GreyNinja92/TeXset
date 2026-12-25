@@ -1,5 +1,5 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 
 /// What a dragged or copied equation becomes.
 enum DragFormatDefaults {
@@ -178,7 +178,7 @@ final class Preferences {
         editorTextColor = load("EditorTextColor", RGBAColor(red: 0.15, green: 0.15, blue: 0.15))
         editorBackgroundColor = load("EditorBackgroundColor", .white)
         syncNewDocuments = d.bool(forKey: "SyncNewDocuments")
-        syncFolder = d.string(forKey: "SyncFolder") ?? (NSHomeDirectory() + "/Documents/TeXset")
+        syncFolder = d.string(forKey: "SyncFolder") ?? (NSHomeDirectory() + "/Documents/TeXsurd")
         syncPreamble = d.bool(forKey: "SyncPreamble")
         syncEnvironment = d.bool(forKey: "SyncEnvironment")
         syncBody = d.bool(forKey: "SyncBody")

@@ -1,5 +1,5 @@
 import AppIntents
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 /// Shortcuts actions, replacing LaTeXiT's Automator action.
@@ -42,7 +42,7 @@ enum IntentFormat: String, AppEnum {
 
 struct TypesetLaTeXIntent: AppIntent {
     static let title: LocalizedStringResource = "Typeset LaTeX"
-    static let description = IntentDescription("Typesets LaTeX into an equation file that can be edited again in TeXset or LaTeXiT.")
+    static let description = IntentDescription("Typesets LaTeX into an equation file that can be edited again in TeXsurd or LaTeXiT.")
 
     @Parameter(title: "LaTeX") var latex: String
     @Parameter(title: "Mode", default: .auto) var mode: IntentMode
@@ -115,13 +115,13 @@ struct TypesetFilesIntent: AppIntent {
 
 struct ReadLaTeXIntent: AppIntent {
     static let title: LocalizedStringResource = "Get LaTeX from Equation"
-    static let description = IntentDescription("Reads the LaTeX kept inside an equation PDF, image or SVG made by TeXset or LaTeXiT.")
+    static let description = IntentDescription("Reads the LaTeX kept inside an equation PDF, image or SVG made by TeXsurd or LaTeXiT.")
 
     @Parameter(title: "Equation File", supportedContentTypes: [.pdf, .png, .tiff, .jpeg, .svg, .html]) var file: IntentFile
 
     func perform() async throws -> some IntentResult & ReturnsValue<String> {
         guard let metadata = MetadataCodec.read(file.data, type: file.type) else {
-            throw IntentError.failed("The file has no LaTeX made by TeXset or LaTeXiT.")
+            throw IntentError.failed("The file has no LaTeX made by TeXsurd or LaTeXiT.")
         }
         return .result(value: metadata.source)
     }

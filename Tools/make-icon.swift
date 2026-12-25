@@ -1,4 +1,4 @@
-// Draws TeXset's icon: x² typeset by pdflatex in Computer Modern, inside blue crop
+// Draws TeXsurd's icon: x² typeset by pdflatex in Computer Modern, inside blue crop
 // corners and sitting on a red baseline, on a cream tile. It shows what the app does: tight
 // cropping and exact baselines. At 16 and 32 px the marks get thicker so they stay visible.
 // Usage: swift Tools/make-icon.swift App/Assets.xcassets/AppIcon.appiconset

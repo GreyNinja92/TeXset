@@ -1,6 +1,6 @@
 # Third-party notices
 
-TeXset is an independent project. It is not affiliated with or endorsed by the
+TeXsurd is an independent project. It is not affiliated with or endorsed by the
 LaTeXiT project. It implements LaTeXiT's file formats and embedded metadata, and
 was written with LaTeXiT's source code as the reference. Its own code is new.
 
@@ -15,5 +15,5 @@ These files come from other projects and keep their original licences:
 `LaTeXMathML.pl` is a port of Douglas Woodall's `LaTeXMathML.js`, itself based on
 Peter Jipsen's `ASCIIMathML.js`. The file's header has the full history and notices.
 
-TeXset also runs, but does not include, tools from your TeX distribution
+TeXsurd also runs, but does not include, tools from your TeX distribution
 (pdfLaTeX, XeLaTeX, LuaLaTeX, dvipdf, dvisvgm, Ghostscript).

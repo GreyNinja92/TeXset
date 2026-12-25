@@ -2,9 +2,9 @@ import Testing
 import Foundation
 import AppKit
 import UniformTypeIdentifiers
-@testable import TeXsetCore
+@testable import TeXsurdCore
 
-/// The resources TeXset ships (palettes, keywords, the MathML script).
+/// The resources TeXsurd ships (palettes, keywords, the MathML script).
 let appResources = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
     .deletingLastPathComponent().appendingPathComponent("App/Resources")
 
@@ -342,8 +342,8 @@ struct FileNameTests {
 
 @Suite("Updates")
 struct UpdateTests {
-    func release(_ tag: String, page: String = "https://github.com/GreyNinja92/TeXset/releases/tag/x") -> ReleaseInfo? {
-        ReleaseInfo(json: Data(#"{"tag_name": "\#(tag)", "html_url": "\#(page)", "draft": false}"#.utf8), repository: "GreyNinja92/TeXset")
+    func release(_ tag: String, page: String = "https://github.com/GreyNinja92/TeXsurd/releases/tag/x") -> ReleaseInfo? {
+        ReleaseInfo(json: Data(#"{"tag_name": "\#(tag)", "html_url": "\#(page)", "draft": false}"#.utf8), repository: "GreyNinja92/TeXsurd")
     }
 
     @Test func versionsCompareByNumber() throws {
@@ -359,7 +359,7 @@ struct UpdateTests {
     @Test func otherAnswersAreRefused() {
         #expect(release("nightly") == nil)
         #expect(release("v1.0", page: "https://example.com/releases/tag/v1.0") == nil)
-        #expect(release("v1.0", page: "https://github.com/GreyNinja92/TeXset-other/releases/tag/v1.0") == nil)
-        #expect(ReleaseInfo(json: Data(#"{"message": "Not Found"}"#.utf8), repository: "GreyNinja92/TeXset") == nil)
+        #expect(release("v1.0", page: "https://github.com/GreyNinja92/TeXsurd-other/releases/tag/v1.0") == nil)
+        #expect(ReleaseInfo(json: Data(#"{"message": "Not Found"}"#.utf8), repository: "GreyNinja92/TeXsurd") == nil)
     }
 }

@@ -1,10 +1,10 @@
 import AppKit
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 extension UTType {
     /// Equations moved between this app's windows (history, library, editors).
-    static let equations = UTType(exportedAs: "dev.texset.equations")
+    static let equations = UTType(exportedAs: "dev.texsurd.equations")
     static let latexPalette = UTType(exportedAs: "fr.chachatelier.pierre.latexpalette", conformingTo: .package)
     static let eps = UTType("com.adobe.encapsulated-postscript") ?? .data
     static let tex = UTType(filenameExtension: "tex", conformingTo: .plainText) ?? .plainText

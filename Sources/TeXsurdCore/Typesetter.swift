@@ -47,11 +47,11 @@ public actor Typesetter {
     private var counter = 0
 
     public init(directory: URL? = nil) {
-        root = directory ?? FileManager.default.temporaryDirectory.appendingPathComponent("TeXset-\(getpid())", isDirectory: true)
+        root = directory ?? FileManager.default.temporaryDirectory.appendingPathComponent("TeXsurd-\(getpid())", isDirectory: true)
         try? FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
     }
 
-    nonisolated public var creator: String { "TeXset" }
+    nonisolated public var creator: String { "TeXsurd" }
 
     public func typeset(_ request: TypesetRequest) async throws -> TypesetResult {
         counter += 1

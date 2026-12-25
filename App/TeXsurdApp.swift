@@ -1,9 +1,9 @@
 import SwiftUI
-import TeXsetCore
+import TeXsurdCore
 import UniformTypeIdentifiers
 
 @main
-struct TeXsetApp: App {
+struct TeXsurdApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var delegate
 
     var body: some Scene {
@@ -18,7 +18,7 @@ struct TeXsetApp: App {
 
         Settings { SettingsView() }
 
-        Window("TeXset Help", id: "help") { HelpView() }
+        Window("TeXsurd Help", id: "help") { HelpView() }
             .defaultSize(width: 620, height: 640)
 
         MenuBarExtra("Quick Typeset", systemImage: "function", isInserted: Binding(
@@ -131,7 +131,7 @@ struct AppCommands: Commands {
             Button("Paste Equation") {
                 guard let editor else { return }
                 if let equation = Pasteboard.equations(from: .general).first { editor.load(equation) }
-                else { editor.message = "The clipboard has no equation made by TeXset or LaTeXiT." }
+                else { editor.message = "The clipboard has no equation made by TeXsurd or LaTeXiT." }
             }
             .keyboardShortcut("v", modifiers: [.command, .option])
             .help("Opens the equation on the clipboard in this window")
@@ -183,7 +183,7 @@ struct AppCommands: Commands {
             Button("Clear") { editor?.reset() }
         }
         CommandGroup(replacing: .help) {
-            Button("TeXset Help") { openWindow(id: "help") }
+            Button("TeXsurd Help") { openWindow(id: "help") }
                 .keyboardShortcut("?", modifiers: .command)
             Button("LaTeX Mathematics Reference…") {
                 NSWorkspace.shared.open(URL(string: "https://en.wikibooks.org/wiki/LaTeX/Mathematics")!)
