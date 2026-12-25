@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  Part of <a href="https://texsuite.amplify.app">TeXquoin</a>, which sets up LaTeX on your Mac together with TeXgalley and TeXibid.
+  Part of <a href="https://texquoin.amplify.app">TeXquoin</a>, which sets up LaTeX on your Mac together with TeXgalley and TeXibid.
 </p>
 
 Type LaTeX, see it typeset as you go, and drag the tightly cropped equation into
